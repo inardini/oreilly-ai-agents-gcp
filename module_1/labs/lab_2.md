@@ -30,7 +30,6 @@ We will continue working with the `my_first_agent` project you created in the pr
 
     ```console
     # Make sure you are in the parent directory, e.g., adk-bootcamp-python
-    cd my_first_agent
     ```
 
 2.  Activate the Python virtual environment you created in Lab #1. This is essential to ensure you have `google-adk` installed and available.
@@ -43,7 +42,7 @@ We will continue working with the `my_first_agent` project you created in the pr
           `console
 
     ..\.venv\Scripts\activate
-    `      Your prompt should now be prefixed with`(.venv)`. Your agent code in `main.py`and your API key in`.env` are all set and ready to go.
+    `      Your prompt should now be prefixed with`(.venv)`. Your agent code in `agent.py`and your API key in`.env` are all set and ready to go.
 
 ## 2. Method 1: Interactive Terminal with `adk run`
 
@@ -55,7 +54,7 @@ The `adk run` command is your go-to tool for quick tests and direct conversation
     adk run my_first_agent
     ```
 
-2.  The ADK will load your `root_agent` from `main.py` and present you with an interactive prompt.
+2.  The ADK will load your `root_agent` from `agent.py` and present you with an interactive prompt.
 
     ```console
     >
@@ -92,7 +91,7 @@ This is the most powerful way to run your agent. By using the `Runner` class in 
     ```python
     import asyncio
 
-    # Import the agent you defined in main.py
+    # Import the agent you defined in agent.py
     from agent import root_agent
 
     from google.adk.runners import Runner
