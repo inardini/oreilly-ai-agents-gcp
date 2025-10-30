@@ -94,10 +94,10 @@ Now for the magic. We'll use a single ADK command to scaffold a complete, code-b
     ```console
     my_first_agent/
     ├── .env
-    └── main.py
+    └── agent.py
     ```
 
-    - `main.py`: This is the entry point for our agent. We'll write our Python code here to define and configure the agent.
+    - `agent.py`: This is the entry point for our agent. We'll write our Python code here to define and configure the agent.
     - `.env`: This is a special file for storing secrets, like our API key.
 
 This clean structure provides the perfect starting point for building a Python-based agent.
@@ -108,7 +108,7 @@ With the project created, let's write the code for our agent and provide it with
 
 ### Define the Agent's Behavior in Python\*\*
 
-1.  Now, open the `my_first_agent/main.py` file. This is where you'll programmatically define your agent's personality and purpose.
+1.  Now, open the `my_first_agent/agent.py` file. This is where you'll programmatically define your agent's personality and purpose.
 
 2.  Replace the contents of the file with the following Python code. This code instantiates a helpful and creative assistant.
 
@@ -116,7 +116,7 @@ With the project created, let's write the code for our agent and provide it with
     from google.adk.agents import LlmAgent
 
     # The ADK runtime looks for an object named `root_agent`
-    # in main.py to start the application.
+    # in agent.py to start the application.
     root_agent = LlmAgent(
         name="assistant_agent",
         model="gemini-2.5-flash",
@@ -132,17 +132,17 @@ With the project created, let's write the code for our agent and provide it with
 Let's break down this code:
 
 - `from google.adk.agents import LlmAgent`: We import the core class for building LLM-powered agents.
-- `root_agent = LlmAgent(...)`: We create an instance of the `LlmAgent`. The ADK framework specifically looks for a variable named `root_agent` in `main.py` to serve as the entry point.
+- `root_agent = LlmAgent(...)`: We create an instance of the `LlmAgent`. The ADK framework specifically looks for a variable named `root_agent` in `agent.py` to serve as the entry point.
 - The parameters `name`, `model`, `description`, and `instruction` directly correspond to the YAML fields from the previous lab, but here they are explicit arguments in our code. This gives us the power to dynamically generate these values if needed.
 
 ## 5. Run and Interact with Your Agent
 
 The moment of truth! The process to run a code-based agent is identical to a config-based one, highlighting the unified tooling of ADK.
 
-1.  In your terminal, navigate into your newly created agent's directory.
+1.  In your terminal, navigate to the parent directory of your newly created agent.
 
     ```console
-    cd my_first_agent
+    cd adk-bootcamp-python
     ```
 
 2.  Run the ADK's built-in web interface.
